@@ -34,6 +34,13 @@ class Library:
                 return book
         return None
 
+    def available_books(self):
+        for book in self.collection:
+            if not book.is_checked_out:
+               print(f"{book.title}")
+        return
+
+
 
 b1 = Book("1984", "George Orwell", 1949)
 b2 = Book("The Alchemist", "Paulo Coelho", 1988)
@@ -46,6 +53,8 @@ lib.list_books()
 
 b1.checkout()
 lib.list_books()
+
+lib.available_books()
 
 found = lib.find_book("1984")
 print(found)
